@@ -1,0 +1,20 @@
+.email-list { flex: 1; overflow-y: auto; min-height: 0; }
+  .email-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background .1s;
+    display: grid; gap: 3px;
+  }
+  .email-item:hover { background: var(--bg3); }
+  .email-item.selected { background: var(--cyan-dim); border-left: 2px solid var(--cyan); }
+  .email-item.marked-delete { background: var(--red-dim); opacity: .6; }
+  .ei-row1 { display: flex; justify-content: space-between; align-items: center; }
+  .ei-main { min-width: 0; display: grid; gap: 3px; }
+  .email-check {
+    width: 15px; height: 15px; accent-color: var(--cyan);
+    align-self: start; margin-top: 2px; cursor: pointer;
+  }
+  .ei-from { font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+  .ei-date { font-family: var(--mono); font-size: 10px; color: var(--text-dim); flex-shrink: 0; }
+  .ei-subject { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ei-folder { font-family: var(--mono); font-size: 10px; color: var(--text-muted); }

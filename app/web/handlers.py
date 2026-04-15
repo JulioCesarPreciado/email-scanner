@@ -2,6 +2,7 @@
 
 import imaplib
 import json
+import mimetypes
 import threading
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlparse
@@ -59,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_html("index.html")
         elif path == "/email":
             self.send_html("email.html")
+        elif path.startswith("/static/"):
+            self.send_static(path)
         elif path == "/api/status":
             with state_lock:
                 self.send_json({"connected": state["connected"],
@@ -98,6 +101,25 @@ class Handler(BaseHTTPRequestHandler):
             if not meta:
                 return None, {"error": "No encontrado"}, 404
             return meta, None, None
+
+    def send_static(self, request_path):
+        static_root = (UI_DIR / "static").resolve()
+        relative = request_path.removeprefix("/static/").lstrip("/")
+        target = (static_root / relative).resolve()
+        try:
+            target.relative_to(static_root)
+        except ValueError:
+            return self.send_json({"error": "Not found"}, 404)
+        if not target.is_file():
+            return self.send_json({"error": "Not found"}, 404)
+
+        content = target.read_bytes()
+        content_type = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", len(content))
+        self.end_headers()
+        self.wfile.write(content)
 
     def handle_email(self, params):
         email_id = int(params.get("id", ["-1"])[0])

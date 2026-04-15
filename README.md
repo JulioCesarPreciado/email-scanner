@@ -173,6 +173,9 @@ Ollama es independiente de la app. Puedes detener la app y dejar Ollama corriend
 │   ├── RELEASE-NOTES.MD
 │   └── RELEASE-SCRIPT.MD
 └── ui/
+    ├── static/
+    │   ├── css/
+    │   └── js/
     ├── server.py
     ├── index.html
     └── email.html
@@ -197,8 +200,10 @@ __pycache__/
 - `app/ai/`: selección de correos, prompt, cliente Ollama y parsing.
 - `app/web/handlers.py`: rutas HTTP para la UI y la API local.
 - `ui/server.py`: wrapper temporal compatible con `python3 ui/server.py`.
-- `ui/index.html`: pantalla principal con lista de correos, búsqueda, filtros, exportación y chat IA.
-- `ui/email.html`: vista individual del correo y adjuntos.
+- `ui/index.html`: estructura HTML de la pantalla principal.
+- `ui/email.html`: estructura HTML de la vista individual de correo.
+- `ui/static/css/`: estilos separados por base, layout, lista, chat y detalle.
+- `ui/static/js/`: lógica separada por API, fechas, lista, selección, chat, exportación y detalle.
 - `ROADMAP.md`: plan de profesionalización del proyecto.
 - `docs/`: documentación de convenciones y publicación.
 

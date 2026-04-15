@@ -139,17 +139,17 @@ ui/
 
 Tareas:
 
-- [ ] Extraer estilos base a `base.css`.
-- [ ] Extraer layout principal a `layout.css`.
-- [ ] Extraer lógica de fechas a `dates.js`.
-- [ ] Extraer llamadas HTTP a `api.js`.
-- [ ] Extraer render de lista a `email-list.js`.
-- [ ] Extraer selección múltiple a `selection.js`.
-- [ ] Extraer exportación a `export.js`.
-- [ ] Extraer chat IA a `chat.js`.
-- [ ] Extraer detalle de correo a `email-detail.js`.
-- [ ] Reducir `index.html` a estructura HTML mínima.
-- [ ] Reducir `email.html` a estructura HTML mínima.
+- [x] Extraer estilos base a `base.css`.
+- [x] Extraer layout principal a `layout.css`.
+- [x] Extraer lógica de fechas a `dates.js`.
+- [x] Extraer llamadas HTTP a `api.js`.
+- [x] Extraer render de lista a `email-list.js`.
+- [x] Extraer selección múltiple a `selection.js`.
+- [x] Extraer exportación a `export.js`.
+- [x] Extraer chat IA a `chat.js`.
+- [x] Extraer detalle de correo a `email-detail.js`.
+- [x] Reducir `index.html` a estructura HTML mínima.
+- [x] Reducir `email.html` a estructura HTML mínima.
 
 Resultado esperado: la UI sigue sin framework, pero ya es mantenible.
 
