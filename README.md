@@ -108,6 +108,12 @@ ollama list
 Desde la raíz del proyecto:
 
 ```bash
+python3 -m app.server
+```
+
+Por compatibilidad temporal, todavía funciona:
+
+```bash
 python3 ui/server.py
 ```
 
@@ -154,6 +160,14 @@ Ollama es independiente de la app. Puedes detener la app y dejar Ollama corriend
 ├── ROADMAP.md
 ├── .env.example
 ├── .gitignore
+├── app/
+│   ├── ai/
+│   ├── mail/
+│   ├── storage/
+│   ├── web/
+│   ├── config.py
+│   ├── state.py
+│   └── server.py
 ├── docs/
 │   ├── COMMITS.MD
 │   ├── RELEASE-NOTES.MD
@@ -175,7 +189,14 @@ __pycache__/
 
 ## Archivos Principales
 
-- `ui/server.py`: backend HTTP, IMAP, SQLite, endpoints, Ollama y borrado.
+- `app/server.py`: punto de entrada del backend HTTP local.
+- `app/config.py`: carga de `.env`, rutas y valores de configuración.
+- `app/state.py`: estado compartido del proceso local.
+- `app/storage/database.py`: caché SQLite de metadatos.
+- `app/mail/`: conexión IMAP, carpetas, mensajes, adjuntos y borrado.
+- `app/ai/`: selección de correos, prompt, cliente Ollama y parsing.
+- `app/web/handlers.py`: rutas HTTP para la UI y la API local.
+- `ui/server.py`: wrapper temporal compatible con `python3 ui/server.py`.
 - `ui/index.html`: pantalla principal con lista de correos, búsqueda, filtros, exportación y chat IA.
 - `ui/email.html`: vista individual del correo y adjuntos.
 - `ROADMAP.md`: plan de profesionalización del proyecto.
@@ -226,7 +247,7 @@ lsof -nP -iTCP:8765 -sTCP:LISTEN
 Si no aparece nada, arranca la app:
 
 ```bash
-python3 ui/server.py
+python3 -m app.server
 ```
 
 ### Los correos no se actualizan

@@ -96,16 +96,16 @@ app/
 
 Tareas:
 
-- [ ] Mover carga de `.env` a `app/config.py`.
-- [ ] Mover estado global a `app/state.py`.
-- [ ] Mover funciones SQLite a `app/storage/database.py`.
-- [ ] Mover lógica IMAP a `app/mail/`.
-- [ ] Mover adjuntos y ZIP a `app/mail/attachments.py`.
-- [ ] Mover borrado a `app/mail/deletion.py`.
-- [ ] Mover Ollama a `app/ai/ollama_client.py`.
-- [ ] Mover prompt y parsing a `app/ai/`.
-- [ ] Dejar `app/server.py` como punto de entrada.
-- [ ] Mantener compatibilidad temporal con `python3 ui/server.py` si conviene.
+- [x] Mover carga de `.env` a `app/config.py`.
+- [x] Mover estado global a `app/state.py`.
+- [x] Mover funciones SQLite a `app/storage/database.py`.
+- [x] Mover lógica IMAP a `app/mail/`.
+- [x] Mover adjuntos y ZIP a `app/mail/attachments.py`.
+- [x] Mover borrado a `app/mail/deletion.py`.
+- [x] Mover Ollama a `app/ai/ollama_client.py`.
+- [x] Mover prompt y parsing a `app/ai/`.
+- [x] Dejar `app/server.py` como punto de entrada.
+- [x] Mantener compatibilidad temporal con `python3 ui/server.py` si conviene.
 
 Resultado esperado: ningún archivo backend debería pasar de 250-300 líneas salvo casos justificados.
 
